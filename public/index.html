@@ -41,7 +41,7 @@
     <body>
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
-            <header class="flex h-16 items-center justify-between gap-6">
+            <header class="flex h-16 items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5">
                     <a class="flex items-center gap-2.5 rounded-xs outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink" href="/">
                         <span class="size-8 bg-ink mask-[url(/assets/logo.svg)] mask-contain" aria-hidden="true"></span>
@@ -50,11 +50,25 @@
                     <!-- The version is filled in by WASM, see fill_in_facts() -->
                     <a id="whatlang-version" class="nav-link pt-0.5 leading-none tabular-nums" target="_blank" href="https://crates.io/crates/whatlang"></a>
                 </div>
-                <nav class="flex items-center gap-6">
-                    <a class="nav-link hidden md:block" target="_blank" href="https://github.com/greyblake/whatlang-rs/blob/master/SUPPORTED_LANGUAGES.md">Supported languages</a>
-                    <a class="nav-link hidden md:block" target="_blank" href="https://docs.rs/whatlang">Documentation</a>
-                    <a class="nav-link hidden md:block" target="_blank" href="https://github.com/greyblake/whatlang-rs/issues/new">Report an issue</a>
-                    <a class="nav-link whitespace-nowrap" target="_blank" href="https://github.com/greyblake/whatlang-rs">GitHub<span id="github-stars" class="text-faint tabular-nums max-[22rem]:hidden"></span></a>
+                <!-- On phones the links are icons -->
+                <nav class="-mr-2.25 flex items-center md:mr-0 md:gap-5 lg:gap-7">
+                    <a class="nav-link relative h-11 items-center whitespace-nowrap gap-1.5 px-2.25 md:h-auto md:px-0 hidden min-[22rem]:flex" target="_blank" href="https://github.com/greyblake/whatlang-rs/blob/master/SUPPORTED_LANGUAGES.md">
+                        <svg class="size-4.5 shrink-0" aria-hidden="true"><use href="/assets/icons.svg#languages"/></svg>
+                        <span class="max-md:sr-only">Languages</span>
+                    </a>
+                    <a class="nav-link relative h-11 items-center whitespace-nowrap gap-1.5 px-2.25 md:h-auto md:px-0 flex" target="_blank" href="https://docs.rs/whatlang">
+                        <svg class="size-4.5 shrink-0" aria-hidden="true"><use href="/assets/icons.svg#book-open"/></svg>
+                        <span class="max-md:sr-only">Documentation</span>
+                    </a>
+                    <a class="nav-link relative h-11 items-center whitespace-nowrap gap-1.5 px-2.25 md:h-auto md:px-0 flex" target="_blank" href="https://github.com/greyblake/whatlang-rs/issues/new">
+                        <svg class="size-4.5 shrink-0" aria-hidden="true"><use href="/assets/icons.svg#bug"/></svg>
+                        <span class="max-md:sr-only">Report an issue</span>
+                    </a>
+                    <a class="nav-link relative flex h-11 whitespace-nowrap items-center gap-1.5 px-2.25 md:h-auto md:px-0" target="_blank" href="https://github.com/greyblake/whatlang-rs">
+                        <svg class="size-4.5 shrink-0" aria-hidden="true"><use href="/assets/icons.svg#github"/></svg>
+                        <span class="max-md:sr-only">GitHub</span>
+                        <span id="github-stars" class="text-faint tabular-nums max-[24rem]:hidden" hidden><span></span><span class="max-lg:sr-only"> stars</span></span>
+                    </a>
                 </nav>
             </header>
 
@@ -77,23 +91,52 @@
                 </div>
             </main>
 
-            <footer class="mt-20 grid gap-8 border-t border-line py-10 text-sm leading-relaxed text-soft lg:mt-28 lg:grid-cols-12">
-                <div class="lg:col-span-7">
-                    <p>
-                        Whatlang by <a class="link" href="https://greyblake.com" target="_blank">Serhii Potapov</a>,
-                        built in Rust with some coffee, brain and heart involved.
-                        <br>
+            <footer class="mt-20 grid gap-x-12 gap-y-8 border-t border-line py-10 text-sm leading-relaxed text-soft md:grid-cols-12 lg:mt-28">
+                <div class="md:col-span-8 lg:col-span-6">
+                    <p class="text-base leading-relaxed text-balance">
+                        Whatlang by <a class="link" href="https://greyblake.com" target="_blank">Serhii Potapov</a>
+                        built in <span class="relative whitespace-nowrap" title="Rust"><svg class="inline-block size-4.5 align-[-0.2em] text-ink" aria-hidden="true"><use href="/assets/icons.svg#rust"/></svg><span class="sr-only">Rust</span></span>
+                        with some <span class="relative whitespace-nowrap" title="coffee"><svg class="inline-block size-4.5 align-[-0.2em] text-ink" aria-hidden="true"><use href="/assets/icons.svg#coffee"/></svg><span class="sr-only">coffee</span>,</span>
+                        <span class="relative whitespace-nowrap" title="brain"><svg class="inline-block size-4.5 align-[-0.2em] text-ink" aria-hidden="true"><use href="/assets/icons.svg#brain"/></svg><span class="sr-only">brain</span></span> and
+                        <span class="relative whitespace-nowrap" title="heart"><svg class="inline-block size-4.5 align-[-0.2em] text-ink" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg><span class="sr-only">heart</span></span> involved.
+                    </p>
+                    <p class="mt-3">
                         You can support the project by donating NEAR tokens: <span class="text-ink">whatlang.near</span>
                     </p>
-                    <p class="mt-5 flex flex-wrap gap-x-6 gap-y-2">
-                        <a class="link" href="https://github.com/greyblake/whatlang-rs" target="_blank">GitHub</a>
-                        <a class="link" href="https://twitter.com/greyblake" target="_blank">Twitter</a>
-                        <a class="link md:hidden" href="https://github.com/greyblake/whatlang-rs/blob/master/SUPPORTED_LANGUAGES.md" target="_blank">Supported languages</a>
-                        <a class="link md:hidden" href="https://docs.rs/whatlang" target="_blank">Documentation</a>
-                        <a class="link md:hidden" href="https://github.com/greyblake/whatlang-rs/issues/new" target="_blank">Report an issue</a>
-                    </p>
                 </div>
-                <p class="lg:col-span-5">
+                <ul class="grid grid-cols-2 gap-x-6 self-start md:col-span-4 md:-mt-1 md:grid-cols-1 lg:col-span-2">
+                    <li>
+                        <a class="nav-link inline-flex h-10 items-center gap-2.5 whitespace-nowrap md:h-8" target="_blank" href="https://github.com/greyblake/whatlang-rs">
+                            <svg class="size-4.5 shrink-0" aria-hidden="true"><use href="/assets/icons.svg#github"/></svg>
+                            GitHub
+                        </a>
+                    </li>
+                    <li>
+                        <a class="nav-link inline-flex h-10 items-center gap-2.5 whitespace-nowrap md:h-8" target="_blank" href="https://twitter.com/greyblake">
+                            <svg class="size-4.5 shrink-0" aria-hidden="true"><use href="/assets/icons.svg#twitter"/></svg>
+                            Twitter
+                        </a>
+                    </li>
+                    <li>
+                        <a class="nav-link inline-flex h-10 items-center gap-2.5 whitespace-nowrap md:h-8" target="_blank" href="https://github.com/greyblake/whatlang-rs/blob/master/SUPPORTED_LANGUAGES.md">
+                            <svg class="size-4.5 shrink-0" aria-hidden="true"><use href="/assets/icons.svg#languages"/></svg>
+                            Languages
+                        </a>
+                    </li>
+                    <li>
+                        <a class="nav-link inline-flex h-10 items-center gap-2.5 whitespace-nowrap md:h-8" target="_blank" href="https://docs.rs/whatlang">
+                            <svg class="size-4.5 shrink-0" aria-hidden="true"><use href="/assets/icons.svg#book-open"/></svg>
+                            Documentation
+                        </a>
+                    </li>
+                    <li>
+                        <a class="nav-link inline-flex h-10 items-center gap-2.5 whitespace-nowrap md:h-8" target="_blank" href="https://github.com/greyblake/whatlang-rs/issues/new">
+                            <svg class="size-4.5 shrink-0" aria-hidden="true"><use href="/assets/icons.svg#bug"/></svg>
+                            Report an issue
+                        </a>
+                    </li>
+                </ul>
+                <p class="md:col-span-12 lg:col-span-4 lg:mt-0.5">
                     The website uses <a class="link" href="https://seed-rs.org/" target="_blank">Seed</a>
                     and <a class="link" href="https://tailwindcss.com/" target="_blank">Tailwind CSS</a>.
                     The logo is designed by <a class="link" href="https://twitter.com/Vylkrom" target="_blank">Vishesh Chopra</a>.
@@ -121,7 +164,9 @@
             const response = await fetch('https://img.shields.io/github/stars/greyblake/whatlang-rs.json');
             const { message } = await response.json();
             if (/^[\d.]+k?$/.test(message)) {
-                document.getElementById('github-stars').textContent = ` ${message} stars`;
+                const stars = document.getElementById('github-stars');
+                stars.firstElementChild.textContent = message;
+                stars.hidden = false;
             }
         </script>
     </body>

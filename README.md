@@ -25,4 +25,5 @@ The languages on the page, their number and the version all come from the `whatl
 When it gets a new language, add a sample text to `src/samples.tsv`, `cargo test` tells if one is missing.
 
 * `styles/site.css` - colors, fonts and the few styles that are not utility classes
+* `assets/icons.svg` - all icons in one file
 * `src/view/` - the views
