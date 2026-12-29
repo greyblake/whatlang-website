@@ -21,6 +21,7 @@ whatlang = { path = "../whatlang-rs", features = ["dev"] }
 rand = "0.8"
 # Not used directly: seed needs uuid, which requires an explicit randomness source on wasm32.
 uuid = { version = "1", features = ["js"] }
+web-sys = { version = "0.3", features = ["MediaQueryList"] }
 
 [profile.release]
 lto = true

@@ -1,5 +1,7 @@
 [env]
 PORT = "8888"
+TAILWIND_VERSION = "4.3.5"
+TAILWIND = "${CARGO_MAKE_WORKING_DIRECTORY}/target/tools/tailwindcss-${TAILWIND_VERSION}"
 
 [config]
 skip_core_tasks = true
@@ -11,7 +13,7 @@ description = "Watch files and recompile the project on change"
 run_task = [
     { name = "build" },
 ]
-watch = { watch = ["./src"]  }
+watch = { watch = ["./src", "./styles", "./index.html"]  }
 
 [tasks.serve]
 description = "Start server"
@@ -26,10 +28,10 @@ dependencies = ["fmt", "clippy", "test_h_firefox"]
 # ---- BUILD ----
 
 [tasks.build]
-dependencies = ["original_build", "copy_assets"]
+dependencies = ["original_build", "copy_assets", "css"]
 
 [tasks.build_release]
-dependencies = ["original_build_release", "copy_assets"]
+dependencies = ["original_build_release", "copy_assets", "css"]
 
 [tasks.original_build]
 description = "Build with wasm-pack"
@@ -49,6 +51,37 @@ script = [
     "cp ./pkg/package.js ./assets/",
     "cp ./pkg/package_bg.wasm ./assets/",
 ]
+
+[tasks.css]
+description = "Build the styles with Tailwind CSS"
+dependencies = ["install_tailwind"]
+command = "${TAILWIND}"
+args = ["--input", "./styles/site.css", "--output", "./assets/site.css", "--minify"]
+
+[tasks.install_tailwind]
+description = "Download the standalone Tailwind CSS binary, it does not need Node.js"
+condition = { files_not_exist = ["${TAILWIND}"] }
+script = '''
+set -eu
+case "$(uname -s)-$(uname -m)" in
+    Linux-x86_64) file=tailwindcss-linux-x64 ;;
+    Linux-aarch64) file=tailwindcss-linux-arm64 ;;
+    Darwin-x86_64) file=tailwindcss-macos-x64 ;;
+    Darwin-arm64) file=tailwindcss-macos-arm64 ;;
+    *) echo "There is no Tailwind CSS binary for this platform"; exit 1 ;;
+esac
+url="https://github.com/tailwindlabs/tailwindcss/releases/download/v${TAILWIND_VERSION}"
+dir="$(mktemp -d)"
+trap 'rm -rf "$dir"' EXIT
+curl --fail --silent --show-error --location --output "$dir/$file" "$url/$file"
+curl --fail --silent --show-error --location --output "$dir/sums.txt" "$url/sha256sums.txt"
+expected="$(grep "/$file\$" "$dir/sums.txt" | cut -d ' ' -f 1)"
+actual="$( (sha256sum "$dir/$file" 2>/dev/null || shasum -a 256 "$dir/$file") | cut -d ' ' -f 1)"
+[ "$expected" = "$actual" ] || { echo "The checksum of $file does not match"; exit 1; }
+mkdir -p "$(dirname "$TAILWIND")"
+chmod +x "$dir/$file"
+mv "$dir/$file" "$TAILWIND"
+'''
 
 # ---- LINT ----
 

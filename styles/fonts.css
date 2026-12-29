@@ -1,0 +1,195 @@
+/*
+ * IBM Plex was drawn for many scripts, so names in different scripts look related.
+ * The "Names" files contain only the letters of language names in the scripts IBM Plex Sans lacks,
+ * so every name is displayed the same way everywhere. All fonts are under the OFL, see OFL.txt
+ */
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/assets/fonts/plex-sans-vietnamese.woff2") format("woff2");
+  unicode-range: U+20, U+A0, U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+306, U+308-309, U+31B, U+323, U+1EA0-1EF9, U+20AB;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/assets/fonts/plex-sans-greek.woff2") format("woff2");
+  unicode-range: U+20, U+A0, U+37E, U+384-38A, U+38C, U+38E-3A1, U+3A3-3CE;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/assets/fonts/plex-sans-cyrillic.woff2") format("woff2");
+  unicode-range: U+20, U+A0, U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/assets/fonts/plex-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1CD-1DC, U+1FA-1FF, U+218-21B, U+237, U+259, U+2BC, U+2C7, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A4, U+20A6, U+20A8-20AB, U+20AD-20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BD, U+20BF, U+2113;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/assets/fonts/plex-sans-latin.woff2") format("woff2");
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1FA-1FB, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/assets/fonts/plex-mono-latin.woff2") format("woff2");
+  unicode-range: U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1FA-1FB, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+  font-display: swap;
+}
+/* IBM Plex Sans Arabic */
+@font-face {
+  font-family: "Names";
+  src: url("/assets/fonts/name-ara.woff2") format("woff2");
+  unicode-range: U+627,U+628,U+629,U+62F,U+631,U+633,U+639,U+641,U+644,U+648,U+64A,U+64F,U+6CC;
+  font-display: swap;
+}
+/* IBM Plex Sans Devanagari */
+@font-face {
+  font-family: "Names";
+  src: url("/assets/fonts/name-hin.woff2") format("woff2");
+  unicode-range: U+920,U+926,U+928,U+92A,U+92E,U+930,U+932,U+939,U+93E,U+93F,U+940,U+947,U+94D;
+  font-display: swap;
+}
+/* IBM Plex Sans Hebrew */
+@font-face {
+  font-family: "Names";
+  src: url("/assets/fonts/name-heb.woff2") format("woff2");
+  unicode-range: U+5B4,U+5D1,U+5D3,U+5D9,U+5E2,U+5E8,U+5E9,U+5EA;
+  font-display: swap;
+}
+/* IBM Plex Sans Thai */
+@font-face {
+  font-family: "Names";
+  src: url("/assets/fonts/name-tha.woff2") format("woff2");
+  unicode-range: U+E17,U+E20,U+E22,U+E29,U+E32,U+E44;
+  font-display: swap;
+}
+/* IBM Plex Sans JP */
+@font-face {
+  font-family: "Names";
+  src: url("/assets/fonts/name-jpn.woff2") format("woff2");
+  unicode-range: U+65E5,U+672C,U+8A9E;
+  font-display: swap;
+}
+/* IBM Plex Sans KR */
+@font-face {
+  font-family: "Names";
+  src: url("/assets/fonts/name-kor.woff2") format("woff2");
+  unicode-range: U+AD6D,U+C5B4,U+D55C;
+  font-display: swap;
+}
+/* Noto Sans SC */
+@font-face {
+  font-family: "Names";
+  src: url("/assets/fonts/name-cmn.woff2") format("woff2");
+  unicode-range: U+666E,U+8BDD,U+901A;
+  font-display: swap;
+}
+/* Noto Sans Georgian */
+@font-face {
+  font-family: "Names";
+  src: url("/assets/fonts/name-kat.woff2") format("woff2");
+  unicode-range: U+10D0,U+10D7,U+10D8,U+10DA,U+10E0,U+10E3,U+10E5;
+  font-display: swap;
+}
+/* Noto Sans Armenian */
+@font-face {
+  font-family: "Names";
+  src: url("/assets/fonts/name-hye.woff2") format("woff2");
+  unicode-range: U+540,U+561,U+565,U+575,U+576,U+580;
+  font-display: swap;
+}
+/* Noto Sans Ethiopic */
+@font-face {
+  font-family: "Names";
+  src: url("/assets/fonts/name-amh.woff2") format("woff2");
+  unicode-range: U+121B,U+122D,U+129B,U+12A0;
+  font-display: swap;
+}
+/* Noto Sans Bengali */
+@font-face {
+  font-family: "Names";
+  src: url("/assets/fonts/name-ben.woff2") format("woff2");
+  unicode-range: U+982,U+9AC,U+9B2,U+9BE;
+  font-display: swap;
+}
+/* Noto Sans Gujarati */
+@font-face {
+  font-family: "Names";
+  src: url("/assets/fonts/name-guj.woff2") format("woff2");
+  unicode-range: U+A97,U+A9C,U+AA4,U+AB0,U+ABE,U+AC0,U+AC1;
+  font-display: swap;
+}
+/* Noto Sans Gurmukhi */
+@font-face {
+  font-family: "Names";
+  src: url("/assets/fonts/name-pan.woff2") format("woff2");
+  unicode-range: U+A1C,U+A2A,U+A2C,U+A3E,U+A40,U+A70;
+  font-display: swap;
+}
+/* Noto Sans Kannada */
+@font-face {
+  font-family: "Names";
+  src: url("/assets/fonts/name-kan.woff2") format("woff2");
+  unicode-range: U+C95,U+CA1,U+CA8,U+CCD;
+  font-display: swap;
+}
+/* Noto Sans Khmer */
+@font-face {
+  font-family: "Names";
+  src: url("/assets/fonts/name-khm.woff2") format("woff2");
+  unicode-range: U+1781,U+1797,U+1798,U+179A,U+179F,U+17B6,U+17C2,U+17D2;
+  font-display: swap;
+}
+/* Noto Sans Malayalam */
+@font-face {
+  font-family: "Names";
+  src: url("/assets/fonts/name-mal.woff2") format("woff2");
+  unicode-range: U+D02,U+D2E,U+D2F,U+D32,U+D33,U+D3E;
+  font-display: swap;
+}
+/* Noto Sans Myanmar */
+@font-face {
+  font-family: "Names";
+  src: url("/assets/fonts/name-mya.woff2") format("woff2");
+  unicode-range: U+1005,U+1014,U+1019,U+102C,U+103A,U+103C;
+  font-display: swap;
+}
+/* Noto Sans Oriya */
+@font-face {
+  font-family: "Names";
+  src: url("/assets/fonts/name-ori.woff2") format("woff2");
+  unicode-range: U+B06,U+B13,U+B21,U+B3C,U+B3F;
+  font-display: swap;
+}
+/* Noto Sans Sinhala */
+@font-face {
+  font-family: "Names";
+  src: url("/assets/fonts/name-sin.woff2") format("woff2");
+  unicode-range: U+D82,U+DBD,U+DC3,U+DC4,U+DD2;
+  font-display: swap;
+}
+/* Noto Sans Tamil */
+@font-face {
+  font-family: "Names";
+  src: url("/assets/fonts/name-tam.woff2") format("woff2");
+  unicode-range: U+BA4,U+BAE,U+BB4,U+BBF,U+BCD;
+  font-display: swap;
+}
+/* Noto Sans Telugu */
+@font-face {
+  font-family: "Names";
+  src: url("/assets/fonts/name-tel.woff2") format("woff2");
+  unicode-range: U+C17,U+C24,U+C32,U+C41,U+C46;
+  font-display: swap;
+}
+/* Noto Sans, for the letter ʻ of Uzbek */
+@font-face {
+  font-family: "Names";
+  src: url("/assets/fonts/name-uzb.woff2") format("woff2");
+  unicode-range: U+2BB;
+  font-display: swap;
+}

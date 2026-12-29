@@ -2,22 +2,23 @@
 <html lang="en">
     <head>
         <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-        <link rel="stylesheet" href="/assets/bulmaswatch-lumen.min.css">
-        <script src="https://kit.fontawesome.com/6f34660bff.js" crossorigin="anonymous"></script>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/assets/site.css">
+        <link rel="preload" href="/assets/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="icon" href="/favicon.ico">
 
         <title>Whatlang - natural language detection library for Rust</title>
 
 
         <!-- SOCIAL NETWORKS META -->
-        <meta name="description" content="Whatlang is a Rust library for natural language text recognition."></meta>
-        <link rel="canonical" href="https://www.whatlang.org" />
+        <meta name="description" content="Whatlang is a Rust library for natural language text recognition.">
+        <link rel="canonical" href="https://www.whatlang.org">
 
-        <meta property="og:title" content="Whatlang - natural language detection library for Rust" />
-        <meta property="og:site_name" content="Whatlang"/>
-        <meta property="og:description" content="Whatlang is a Rust library for natural language detection (English, German, Russian, Arabic, etc.)" />
+        <meta property="og:title" content="Whatlang - natural language detection library for Rust">
+        <meta property="og:site_name" content="Whatlang">
+        <meta property="og:description" content="Whatlang is a Rust library for natural language detection (English, German, Russian, Arabic, etc.)">
 
-        <meta property="og:image" content="https://www.whatlang.org/assets/whatlang-logo.png" />
+        <meta property="og:image" content="https://www.whatlang.org/assets/whatlang-logo.png">
 
         <meta name="twitter:title" content="Whatlang - natural language detection library for Rust">
         <meta name="twitter:description" content="Whatlang is a Rust library for natural language detection.">
@@ -38,103 +39,90 @@
     </head>
 
     <body>
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
-        <nav class="main-nav navbar is-primary">
-            <div class="container">
-                <div class="navbar-start ">
-                    <a class="navbar-item" href="/">
-                        <h1 class="title is-5">Whatlang</h1>
+            <header class="flex h-16 items-center justify-between gap-6">
+                <div class="flex items-center gap-2.5">
+                    <a class="flex items-center gap-2.5 rounded-xs outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink" href="/">
+                        <span class="size-8 bg-ink mask-[url(/assets/logo.svg)] mask-contain" aria-hidden="true"></span>
+                        <span class="text-lg leading-none">Whatlang</span>
                     </a>
-                    <a class="navbar-item " target="_blank" href="https://github.com/greyblake/whatlang-rs/blob/master/SUPPORTED_LANGUAGES.md">
-                        Supported Languages
-                    </a>
+                    <!-- The version is filled in by WASM, see fill_in_facts() -->
+                    <a id="whatlang-version" class="nav-link pt-0.5 leading-none tabular-nums" target="_blank" href="https://crates.io/crates/whatlang"></a>
                 </div>
-                <div class="navbar-end navbar-menu">
-                    <a href="https://github.com/greyblake/whatlang-rs/stargazers" class="navbar-item">
-                        <img src="https://img.shields.io/github/stars/greyblake/whatlang-rs.svg" alt="GitHub stars">
-                    </a>
-                    <a class="navbar-item" href="https://github.com/greyblake/whatlang-rs/issues/new" target="_blank" >
-                        <i class="fa fa-bug"></i>&nbsp;Report an issue
-                    </a>
-                    <a class="navbar-item" href="https://github.com/greyblake/whatlang-rs" target="_blank">
-                        <span class="icon"> <i class="fab fa-github"></i> </span>
-                    </a>
-                    <a class="navbar-item" href="https://twitter.com/greyblake" target="_blank">
-                        <span class="icon"> <i class="fab fa-twitter"></i> </span>
-                    </a>
-                </div>
-            </div>
-        </nav>
+                <nav class="flex items-center gap-6">
+                    <a class="nav-link hidden md:block" target="_blank" href="https://github.com/greyblake/whatlang-rs/blob/master/SUPPORTED_LANGUAGES.md">Supported languages</a>
+                    <a class="nav-link hidden md:block" target="_blank" href="https://docs.rs/whatlang">Documentation</a>
+                    <a class="nav-link hidden md:block" target="_blank" href="https://github.com/greyblake/whatlang-rs/issues/new">Report an issue</a>
+                    <a class="nav-link" target="_blank" href="https://github.com/greyblake/whatlang-rs">GitHub<span id="github-stars" class="text-faint tabular-nums"></span></a>
+                </nav>
+            </header>
 
-        <section class="container">
-            <section class="section">
-                <div style="display: flex;">
-                    <div style="display: inline-block; height: 100%; vertical-align: middle;">
-                        <img src="/assets/whatlang-logo.png" width="64px">
+            <main>
+                <div class="grid items-end gap-x-12 gap-y-5 pt-8 pb-8 lg:grid-cols-12 lg:pt-12">
+                    <h1 class="text-4xl leading-[1.05] tracking-tight sm:text-5xl lg:col-span-7 lg:text-6xl">What language is this?</h1>
+                    <div class="lg:col-span-5">
+                        <p class="max-w-md text-base leading-relaxed text-soft">
+                            Whatlang is a natural language detection library for Rust. It recognizes <span id="lang-count">70</span> languages in <span id="script-count">25</span> scripts.
+                        </p>
+                        <button id="copy-install" type="button" class="mt-3 flex h-9 cursor-pointer items-center gap-3 rounded-lg bg-panel px-3 font-mono text-sm text-ink outline-none transition-colors duration-150 hover:bg-well focus-visible:outline-2 focus-visible:outline-ink">
+                            cargo add whatlang
+                            <span class="font-sans text-faint" aria-live="polite">Copy</span>
+                        </button>
                     </div>
-                    <div style="margin-left: 1em">
-                        <h1 class="title">
-                            Whatlang
-                            <!-- The version is filled in by WASM, see show_whatlang_version() -->
-                            <a id="whatlang-version" class="tag is-hidden" href="https://crates.io/crates/whatlang" target="_blank"></a>
-                        </h1>
-                        <h2 class="subtitle">
-                            Natural language detection library for Rust.
-                        </h2>
-                    <div>
                 </div>
-            </section>
 
+                <div id="app" class="min-h-[60rem]">
+                    <noscript>The demo needs JavaScript and WebAssembly.</noscript>
+                </div>
+            </main>
 
-            <section id="app" class="section" style="padding-top: 0rem">
-            </section>
-
-            <script type="module">
-                import init from '/assets/package.js';
-                init({ module_or_path: '/assets/package_bg.wasm' });
-            </script>
-
-        </section>
-
-
-        <footer class="footer">
-            <div class="container">
-                <div class="content has-text-centered">
+            <footer class="mt-20 grid gap-8 border-t border-line py-10 text-sm leading-relaxed text-soft lg:mt-28 lg:grid-cols-12">
+                <div class="lg:col-span-7">
                     <p>
-                        <a class="icon" href="//github.com/greyblake/whatlang-rs" target="_blank">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        &nbsp;
-                        <a class="icon" href="//twitter.com/greyblake" target="_blank">
-                            <i class="fab fa-twitter"></i>
-                        </a>
-                    </p>
-                    <p>
-                        <strong>Whatlang</strong> by
-                        <a href="https://greyblake.com" target="_blank">Serhii Potapov</a>
-                        built in
-                        <span class="icon"> <i class="fab fa-rust"></i> </span>
-                        with some
-                        <span class="icon"> <i class="fas fa-mug-hot"></i> </span>,
-                        <span class="icon"> <i class="fas fa-brain"></i> </span> and
-                        <span class="icon"> <i class="fas fa-heart"></i> </span> involved.
-                    </p>
-                    <p>
-                        You can support the project by donating NEAR tokens: <i><strong>whatlang.near</strong></i>
-                    </p>
-                    <p class="is-size-7">
-                        The website uses
-                        <a href="https://seed-rs.org/" target="_blank">Seed</a>,
-                        <a href="https://bulma.io" target="_blank" >Bulma</a> and
-                        <a href="https://jenil.github.io/bulmaswatch/" target="_blank" >Bulmaswatch</a>.
+                        Whatlang by <a class="link" href="https://greyblake.com" target="_blank">Serhii Potapov</a>,
+                        built in Rust with some coffee, brain and heart involved.
                         <br>
-                        The Whatlang logo is designed by <a href="https://twitter.com/Vylkrom" target="_blank" >Vishesh Chopra</a>.
-                        <br> The source code is licensed
-                        <a href="https://opensource.org/licenses/mit-license.php" target="_blank">MIT</a>.
+                        You can support the project by donating NEAR tokens: <span class="text-ink">whatlang.near</span>
+                    </p>
+                    <p class="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+                        <a class="link" href="https://github.com/greyblake/whatlang-rs" target="_blank">GitHub</a>
+                        <a class="link" href="https://twitter.com/greyblake" target="_blank">Twitter</a>
+                        <a class="link md:hidden" href="https://github.com/greyblake/whatlang-rs/blob/master/SUPPORTED_LANGUAGES.md" target="_blank">Supported languages</a>
+                        <a class="link md:hidden" href="https://docs.rs/whatlang" target="_blank">Documentation</a>
+                        <a class="link md:hidden" href="https://github.com/greyblake/whatlang-rs/issues/new" target="_blank">Report an issue</a>
                     </p>
                 </div>
-            </div>
-        </footer>
+                <p class="lg:col-span-5">
+                    The website uses <a class="link" href="https://seed-rs.org/" target="_blank">Seed</a>
+                    and <a class="link" href="https://tailwindcss.com/" target="_blank">Tailwind CSS</a>.
+                    The logo is designed by <a class="link" href="https://twitter.com/Vylkrom" target="_blank">Vishesh Chopra</a>.
+                    Sample texts are from the <a class="link" href="https://www.un.org/en/about-us/universal-declaration-of-human-rights" target="_blank">Universal Declaration of Human Rights</a>.
+                    The source code is licensed under <a class="link" href="https://opensource.org/licenses/mit-license.php" target="_blank">MIT</a>.
+                </p>
+            </footer>
 
+        </div>
+
+        <script type="module">
+            import init from '/assets/package.js';
+            init({ module_or_path: '/assets/package_bg.wasm' });
+        </script>
+
+        <script type="module">
+            const button = document.getElementById('copy-install');
+            const label = button.querySelector('span');
+            button.addEventListener('click', async () => {
+                await navigator.clipboard.writeText('cargo add whatlang');
+                label.textContent = 'Copied';
+                setTimeout(() => { label.textContent = 'Copy'; }, 2000);
+            });
+
+            const response = await fetch('https://img.shields.io/github/stars/greyblake/whatlang-rs.json');
+            const { message } = await response.json();
+            if (/^[\d.]+k?$/.test(message)) {
+                document.getElementById('github-stars').textContent = ` ${message} stars`;
+            }
+        </script>
     </body>
 </html>

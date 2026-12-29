@@ -1,0 +1,120 @@
+@import "tailwindcss" source(none);
+@import "./fonts.css";
+
+@source "../index.html";
+@source "../src/**/*.rs";
+
+@theme {
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-names: "Names", "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --shadow-chassis: 0 1px 2px rgb(24 27 25 / 0.06), 0 12px 32px rgb(24 27 25 / 0.08);
+
+  /* A receiver on a desk in daylight: brushed aluminium, black print, a red needle */
+  --color-*: initial;
+
+  /* Surfaces: the background, raised parts, and parts one writes on */
+  --color-page: #e0e2df;
+  --color-panel: #eff0ed;
+  --color-well: #fbfcfa;
+
+  /* Text: primary, secondary, muted */
+  --color-ink: #181b19;
+  --color-soft: #444945;
+  --color-faint: #5c625d;
+  --color-line: rgb(24 27 25 / 0.12);
+
+  /* The accent, text on it, and its shade that is readable as text */
+  --color-needle: #d93a08;
+  --color-on-needle: #ffffff;
+  --color-tuned: #b93208;
+
+  /* The scale of the receiver and what is printed on it */
+  --color-dial: #fbfcfa;
+  --color-print: #181b19;
+  --color-print-faint: #676d68;
+}
+
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+    font-synthesis: none;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-needle) 35%, transparent);
+  }
+}
+
+@layer components {
+  .link {
+    @apply rounded-xs text-ink underline decoration-line decoration-1 underline-offset-4 outline-none transition-colors duration-150 hover:decoration-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink;
+  }
+
+  .nav-link {
+    @apply rounded-xs text-sm text-soft outline-none transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink;
+  }
+
+  /* On wide screens the needle moves, on narrow ones the dial moves behind the needle. */
+  .dial {
+    container-type: inline-size;
+    overflow: clip;
+  }
+
+  .dial-track {
+    position: relative;
+    width: 72rem;
+    transform: translateX(calc(50cqw - var(--needle-position) * 0.72rem));
+    transition: transform 500ms var(--ease-settle);
+
+    @variant lg {
+      width: auto;
+      transform: none;
+    }
+  }
+
+  .dial-needle {
+    transform: translateX(calc(var(--needle-position) * 1%));
+    transition: transform 500ms var(--ease-settle);
+  }
+
+  .dial-scale {
+    background: linear-gradient(to right, var(--color-print-faint) 1px, transparent 1px) 0 0 / 8px 100%;
+    opacity: 0.35;
+  }
+
+  .station {
+    color: color-mix(in oklab, var(--color-print) var(--score), var(--color-print-faint));
+    transition: color 200ms;
+
+    &:hover {
+      color: var(--color-print);
+    }
+    &.is-tuned {
+      z-index: 1;
+      color: var(--color-needle);
+    }
+    &.is-tuned .station-name {
+      background: var(--color-needle);
+      color: var(--color-on-needle);
+    }
+  }
+
+  .station-tick {
+    background: currentColor;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition-duration: 0s !important;
+    }
+  }
+}

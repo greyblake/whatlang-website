@@ -577,5 +577,6 @@ dependencies = [
  "seed",
  "uuid",
  "wasm-bindgen-test",
+ "web-sys",
  "whatlang",
 ]

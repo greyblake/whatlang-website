@@ -1,8 +1,7 @@
 use rand::seq::SliceRandom;
 
 const START_TEXT: &str = r#"Hello there, thank you for visiting me.
-I am Whatlang, a Rust library for natural language detection. You give me a text, I tell what language it is written in.
-"#;
+You give me a text, I tell what language it is written in."#;
 
 const MID_TEXT_RUS: &str = r#"Ну, как дела чувак? Ты не скучай, зайди на гитхаб, посмотри сорцы да звёздочку поставить не забудь!"#;
 
@@ -30,9 +29,8 @@ const MID_TEXTS: &[&str; 5] = &[
     MID_TEXT_ESP,
 ];
 
-const END_TEXT: &str = r#"You can try to type something yourself.
-Try also to click "Debug" to see what is happening inside of me.          ... GO! GO! GO!
-"#;
+const END_TEXT: &str = r#"Now it is your turn. Type something yourself, or pick a language on the dial.
+Scroll down to see what is happening inside of me."#;
 
 struct Slide(&'static str);
 
