@@ -2,7 +2,7 @@
 version = "0.1.0"
 name = "whatlang-website"
 repository = "https://github.com/seed-rs/seed-quickstart"
-authors = ["Sergey Potapov <blake131313@gmail.com>"]
+authors = ["Serhii Potapov <blake131313@gmail.com>"]
 description = "App Description"
 categories = ["category"]
 license = "MIT"
