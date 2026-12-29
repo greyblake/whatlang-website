@@ -317,6 +317,18 @@ fn format_rust_output(info: &Option<Info>) -> String {
 // (This function is invoked by `init` function in `index.html`.)
 #[wasm_bindgen(start)]
 pub fn start() {
+    show_whatlang_version();
+
     // Mount the `app` to the element with the `id` "app".
     App::start("app", init, update, view);
+}
+
+// The page header is static HTML outside of the `app` element, so it's updated directly.
+fn show_whatlang_version() {
+    if let Some(element) = document().get_element_by_id("whatlang-version") {
+        // `WHATLANG_VERSION` is set by `build.rs`.
+        element.set_text_content(Some(concat!("v", env!("WHATLANG_VERSION"))));
+        // Drop `is-hidden`, which avoids showing an empty tag until the version is known.
+        element.set_class_name("tag");
+    }
 }

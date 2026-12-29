@@ -75,6 +75,8 @@
                     <div style="margin-left: 1em">
                         <h1 class="title">
                             Whatlang
+                            <!-- The version is filled in by WASM, see show_whatlang_version() -->
+                            <a id="whatlang-version" class="tag is-hidden" href="https://crates.io/crates/whatlang" target="_blank"></a>
                         </h1>
                         <h2 class="subtitle">
                             Natural language detection library for Rust.
@@ -89,7 +91,7 @@
 
             <script type="module">
                 import init from '/assets/package.js';
-                init('/assets/package_bg.wasm');
+                init({ module_or_path: '/assets/package_bg.wasm' });
             </script>
 
         </section>

@@ -16,14 +16,17 @@ crate-type = ["cdylib"]
 wasm-bindgen-test = "0.3.18"
 
 [dependencies]
-seed = "0.8.0"
+seed = "0.10"
 whatlang = { path = "../whatlang-rs", features = ["dev"] }
 rand = "0.8"
+# Not used directly: seed needs uuid, which requires an explicit randomness source on wasm32.
+uuid = { version = "1", features = ["js"] }
 
 [profile.release]
 lto = true
 opt-level = 'z'
 codegen-units = 1
+trim-paths = "object"
 
 [package.metadata.wasm-pack.profile.release]
 wasm-opt = ['-Os']
