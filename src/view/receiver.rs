@@ -1,5 +1,6 @@
 //! A world band receiver: the text goes in, and the needle tunes to the detected language.
 
+use super::drum;
 use crate::dial::{Band, Dial, Station};
 use crate::{Detection, Model, Msg};
 use seed::{prelude::*, *};
@@ -11,30 +12,34 @@ const RELIABLE_PERCENT: u32 = 90;
 pub fn view(model: &Model) -> Node<Msg> {
     let detection = &model.detection;
     div![
-        C!["rounded-3xl bg-panel p-2 shadow-chassis"],
+        C!["grid gap-2 rounded-3xl bg-panel p-2 shadow-chassis sm:grid-cols-2 lg:grid-cols-12"],
         div![
-            C!["grid gap-2 lg:grid-cols-12"],
-            div![
-                C!["rounded-2xl bg-well focus-within:outline-2 focus-within:outline-ink lg:col-span-7"],
-                view_textarea(model),
-            ],
-            div![
-                C!["flex min-w-0 flex-col justify-between gap-6 rounded-2xl p-5 lg:col-span-5 lg:h-56 lg:p-6"],
-                div![
-                    div![C!["flex h-14 items-center xl:h-20"], view_native_name_big(detection)],
-                    div![C!["mt-3"], view_caption(detection)],
-                ],
-                view_confidence(detection.info.as_ref()),
-            ],
+            C!["rounded-2xl bg-well focus-within:outline-2 focus-within:outline-ink sm:col-span-2 lg:col-span-12 xl:col-span-7"],
+            view_textarea(model),
         ],
-        view_dial(&model.dial, detection),
+        div![
+            C!["flex min-w-0 flex-col justify-between gap-6 rounded-2xl p-5 lg:col-span-7 lg:p-6 xl:col-span-5 xl:h-56"],
+            div![
+                div![C!["flex h-14 items-center lg:h-20"], view_native_name_big(detection)],
+                div![C!["mt-3"], view_caption(detection)],
+            ],
+            view_confidence(detection.info.as_ref()),
+        ],
+        div![
+            C!["min-w-0 lg:col-span-5 xl:hidden"],
+            drum::view(&model.drum, detection)
+        ],
+        div![
+            C!["hidden xl:col-span-12 xl:block"],
+            view_dial(&model.dial, detection)
+        ],
     ]
 }
 
 fn view_textarea(model: &Model) -> Node<Msg> {
     textarea![
         el_ref(&model.textarea),
-        C!["block w-full resize-none outline-none placeholder:text-faint h-52 bg-transparent p-5 text-lg leading-relaxed text-ink lg:h-56 lg:p-6 lg:text-xl lg:leading-relaxed"],
+        C!["block w-full resize-none outline-none placeholder:text-faint h-52 bg-transparent p-5 text-lg leading-relaxed text-ink sm:h-44 lg:p-6 lg:text-xl lg:leading-relaxed xl:h-56"],
         attrs! {
             At::Value => model.detection.text,
             At::Placeholder => "Type or paste text in any language",
@@ -52,9 +57,9 @@ fn view_native_name_big(detection: &Detection) -> Node<Msg> {
     match detection.lang() {
         Some(lang) => {
             let size = match lang.name().chars().count() {
-                0..=9 => "text-5xl xl:text-7xl",
-                10..=12 => "text-5xl xl:text-6xl",
-                _ => "text-4xl xl:text-5xl",
+                0..=9 => "text-5xl lg:text-7xl",
+                10..=12 => "text-4xl min-[23rem]:text-5xl sm:text-4xl md:text-5xl lg:text-6xl",
+                _ => "text-3xl min-[23rem]:text-4xl sm:text-3xl md:text-4xl lg:text-5xl",
             };
             p![
                 C!["leading-none tracking-tight text-ink", size],
@@ -124,19 +129,16 @@ fn view_dial(dial: &Dial, detection: &Detection) -> Node<Msg> {
         .unwrap_or(0.0);
 
     div![
-        C!["dial mt-2 rounded-2xl bg-dial"],
-        style! { "--needle-position" => needle },
+        C!["relative overflow-clip rounded-2xl bg-dial py-3"],
         attrs! { At::Role => "group", At::AriaLabel => "Languages. Pick one to load a sample text" },
+        // The needle is behind the names, so that it does not strike them through.
         div![
-            C!["dial-track py-3"],
-            // The needle is behind the names, so that it does not strike them through.
-            div![
-                C!["dial-needle pointer-events-none absolute inset-y-0 right-0 left-0 lg:right-4 lg:left-36"],
-                attrs! { At::AriaHidden => "true" },
-                div![C!["h-full w-0.5 -translate-x-1/2 bg-needle"]],
-            ],
-            dial.bands.iter().map(|band| view_band(band, detection)),
+            C!["dial-needle pointer-events-none absolute inset-y-0 right-4 left-36 transition-transform duration-500 ease-settle"],
+            style! { St::Transform => format!("translateX({}%)", needle) },
+            attrs! { At::AriaHidden => "true" },
+            div![C!["h-full w-0.5 -translate-x-1/2 bg-needle"]],
         ],
+        dial.bands.iter().map(|band| view_band(band, detection)),
     ]
 }
 
@@ -146,10 +148,10 @@ fn view_band(band: &Band, detection: &Detection) -> Node<Msg> {
         .iter()
         .any(|station| Some(station.lang) == detection.lang());
     div![
-        C!["relative h-12 lg:mr-4 lg:ml-36"],
+        C!["relative mr-4 ml-36 h-12"],
         div![
             C![
-                "absolute top-3 right-full hidden w-36 pl-6 text-sm leading-6 transition-colors duration-200 lg:block",
+                "absolute top-3 right-full w-36 pl-6 text-sm leading-6 transition-colors duration-200",
                 if is_active { "text-print" } else { "text-print-faint" },
             ],
             &band.label
@@ -188,7 +190,7 @@ fn view_station(station: &Station, detection: &Detection) -> Node<Msg> {
 }
 
 /// The name of a language in its own script.
-fn view_native_name(lang: Lang) -> Node<Msg> {
+pub fn view_native_name(lang: Lang) -> Node<Msg> {
     span![
         C!["font-names"],
         attrs! { At::Custom("dir".into()) => "auto" },

@@ -2,6 +2,7 @@ use crate::{Model, Msg};
 use seed::{prelude::*, *};
 
 mod code;
+mod drum;
 mod receiver;
 mod scoring;
 

@@ -3,12 +3,14 @@ use whatlang::dev::{detect, raw_detect, Info, Lang, RawInfo, Script};
 
 mod demo;
 mod dial;
+mod drum;
 mod samples;
 mod scores;
 mod view;
 
 use demo::Show;
 use dial::Dial;
+use drum::Drum;
 use scores::Scores;
 
 const DEMO_TICK_MS: u32 = 70;
@@ -18,8 +20,10 @@ const DEMO_TICK_MS: u32 = 70;
 // ------ ------
 
 fn init(_: Url, orders: &mut impl Orders<Msg>) -> Model {
+    let dial = Dial::new();
     let mut model = Model {
-        dial: Dial::new(),
+        drum: Drum::new(&dial),
+        dial,
         demo: None,
         detection: Detection::new(String::new()),
         show_all_candidates: false,
@@ -28,7 +32,7 @@ fn init(_: Url, orders: &mut impl Orders<Msg>) -> Model {
 
     if prefers_reduced_motion() {
         let text = samples::find(Lang::Epo).unwrap_or_default();
-        model.detection = Detection::new(text.to_string());
+        model.set_text(text.to_string());
     } else {
         model.demo = Some(Demo {
             show: Show::gen_random(),
@@ -51,12 +55,22 @@ fn prefers_reduced_motion() -> bool {
 // ------ ------
 
 struct Model {
+    /// For wide screens
     dial: Dial,
+    /// For small screens
+    drum: Drum,
     /// The text types itself until the visitor takes over.
     demo: Option<Demo>,
     detection: Detection,
     show_all_candidates: bool,
     textarea: ElRef<web_sys::HtmlTextAreaElement>,
+}
+
+impl Model {
+    fn set_text(&mut self, text: String) {
+        self.detection = Detection::new(text);
+        self.drum.turn_to(self.detection.lang());
+    }
 }
 
 struct Demo {
@@ -104,7 +118,7 @@ enum Msg {
 fn update(msg: Msg, model: &mut Model, orders: &mut impl Orders<Msg>) {
     match msg {
         Msg::DemoTick => match model.demo.as_mut().and_then(|demo| demo.show.next()) {
-            Some(text) => model.detection = Detection::new(text),
+            Some(text) => model.set_text(text),
             None => model.demo = None,
         },
         Msg::TextFocused => {
@@ -120,12 +134,12 @@ fn update(msg: Msg, model: &mut Model, orders: &mut impl Orders<Msg>) {
         }
         Msg::TextChanged(text) => {
             model.demo = None;
-            model.detection = Detection::new(text);
+            model.set_text(text);
         }
         Msg::Tune(lang) => {
             if let Some(text) = samples::find(lang) {
                 model.demo = None;
-                model.detection = Detection::new(text.to_string());
+                model.set_text(text.to_string());
             }
         }
         Msg::ToggleAllCandidates => model.show_all_candidates = !model.show_all_candidates,

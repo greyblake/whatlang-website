@@ -63,32 +63,19 @@
     @apply rounded-xs text-sm text-soft outline-none transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink;
   }
 
-  /* On wide screens the needle moves, on narrow ones the dial moves behind the needle. */
-  .dial {
-    container-type: inline-size;
-    overflow: clip;
-  }
-
-  .dial-track {
-    position: relative;
-    width: 72rem;
-    transform: translateX(calc(50cqw - var(--needle-position) * 0.72rem));
-    transition: transform 500ms var(--ease-settle);
-
-    @variant lg {
-      width: auto;
-      transform: none;
-    }
-  }
-
-  .dial-needle {
-    transform: translateX(calc(var(--needle-position) * 1%));
-    transition: transform 500ms var(--ease-settle);
-  }
-
   .dial-scale {
     background: linear-gradient(to right, var(--color-print-faint) 1px, transparent 1px) 0 0 / 8px 100%;
     opacity: 0.35;
+  }
+
+  .drum-scale {
+    background: linear-gradient(var(--color-print-faint) 1px, transparent 1px) 0 4px / 100% 8px;
+    opacity: 0.35;
+  }
+
+  /* The drum curves away at the edges. */
+  .drum-window {
+    mask-image: linear-gradient(transparent, black 25%, black 75%, transparent);
   }
 
   .station {

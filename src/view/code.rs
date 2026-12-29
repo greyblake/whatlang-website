@@ -21,7 +21,7 @@ pub fn view(detection: &Detection) -> Node<Msg> {
     let call = |name: &str, value: String| {
         div![
             C!["flex"],
-            span![C!["w-52 shrink-0"], format!("info.{}()", name)],
+            span![C!["w-40 shrink-0 sm:w-52"], format!("info.{}()", name)],
             span![C!["text-tuned"], value],
         ]
     };
@@ -59,7 +59,10 @@ pub fn view(detection: &Detection) -> Node<Msg> {
                 C!["mt-4 whitespace-pre"],
                 span![C!["text-faint"], binding.0],
                 "detect(",
-                bdi![C!["font-names text-soft"], format!("\"{}\"", quote)],
+                bdi![
+                    C!["block truncate pl-8 font-names text-soft sm:inline sm:pl-0"],
+                    format!("\"{}\"", quote)
+                ],
                 ")",
                 binding.1,
             ],
