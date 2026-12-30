@@ -2,7 +2,7 @@
 
 Website for [whatlang](https://github.com/greyblake/whatlang-rs) Rust library.
 
-It is built with [Seed](https://seed-rs.org/) and [Tailwind CSS](https://tailwindcss.com/).
+It is built with [Seed](https://github.com/seed-rs/seed) and [Tailwind CSS](https://tailwindcss.com/).
 
 ## To build new version run
 
